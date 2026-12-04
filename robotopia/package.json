@@ -1,0 +1,30 @@
+{
+  "name": "robotopia",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "check:secret": "node scripts/check-date-secret.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "11.18.2",
+    "lucide-react": "^0.460.0",
+    "next": "14.2.35",
+    "nodemailer": "6.10.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/nodemailer": "^6.4.15",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.5.4"
+  }
+}

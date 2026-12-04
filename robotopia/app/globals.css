@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #05070f;
+  --cyan: #00e5ff;
+  --signal: #ff6b1a;
+  --ink: #e6f1ff;
+  --line: rgba(0, 229, 255, 0.16);
+  --nav-h: 64px;
+}
+
+@layer base {
+  html {
+    background: var(--void);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply font-sans text-base leading-relaxed antialiased;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 229, 255, 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Faint blueprint grid behind every page */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+  }
+
+  /* Scanlines: one static layer, no animation, so it costs nothing */
+  .scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  /* HUD card: 1px glowing border + corner brackets */
+  .hud {
+    --c: var(--cyan);
+    position: relative;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(11, 17, 34, 0.78), rgba(5, 7, 15, 0.78));
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hud::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / 14px 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) top left / 2px 14px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 14px 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 2px 14px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 14px 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 2px 14px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 14px 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom right / 2px 14px no-repeat;
+  }
+  .hud-signal {
+    --c: var(--signal);
+  }
+  .hud-hover:hover,
+  .hud-hover:focus-within {
+    border-color: rgba(0, 229, 255, 0.55);
+    box-shadow: 0 0 28px -8px rgba(0, 229, 255, 0.55);
+  }
+
+  /* "[ 01 // ABOUT ]" style tags */
+  .sys-tag {
+    @apply font-mono text-xs uppercase tracking-[0.22em] text-cyan;
+  }
+
+  .glass {
+    background: rgba(5, 7, 15, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-6 font-mono text-sm font-medium uppercase tracking-[0.14em] transition-[background-color,box-shadow,color,border-color] duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-void hover:shadow-glow-signal;
+  }
+  .btn-secondary {
+    @apply btn border border-cyan/50 text-cyan hover:border-cyan hover:bg-cyan/10 hover:shadow-glow;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
