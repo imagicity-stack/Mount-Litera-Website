@@ -1,23 +1,28 @@
-import { JetBrains_Mono, Space_Grotesk, Unbounded } from 'next/font/google';
+import { Exo_2, Merriweather, Mrs_Saint_Delafield } from 'next/font/google';
 
-// Self-hosted at build time by next/font: no request to Google from the visitor's phone.
-export const display = Unbounded({
+// Self-hosted at build time by next/font: the visitor's phone never calls Google.
+
+/** The poster's heavy italic techno face: wordmark, headings, labels, buttons and body. */
+export const exo = Exo_2({
   subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-display',
+  style: ['normal', 'italic'],
+  variable: '--font-exo',
   display: 'swap'
 });
 
-export const sans = Space_Grotesk({
+/** The poster's letter serif ("Dear Hazaribagh,"). Only loaded where the letter is shown. */
+export const serif = Merriweather({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-sans',
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
   display: 'swap'
 });
 
-export const mono = JetBrains_Mono({
+/** Handwritten signature and the "Scindia" script. */
+export const script = Mrs_Saint_Delafield({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
+  weight: '400',
+  variable: '--font-script',
   display: 'swap'
 });

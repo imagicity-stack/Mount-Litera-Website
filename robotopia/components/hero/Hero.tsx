@@ -1,4 +1,5 @@
-import { ChevronDown, MapPin } from 'lucide-react';
+import { Building2, CalendarDays, MapPin, Users } from 'lucide-react';
+import Image from 'next/image';
 import { home, site } from '@/content/site';
 import { getPublicEvent } from '@/lib/event';
 import DecodeText from '@/components/ui/DecodeText';
@@ -11,49 +12,51 @@ export default function Hero() {
   const event = getPublicEvent();
   const { hero } = home;
   const year = event.dateLabel.match(/\d{4}/)?.[0] ?? '2027';
+  const when = event.revealed ? event.shortLabel : event.dateLabel;
 
   return (
-    <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-[calc(var(--nav-h)+2.5rem)]">
+    <section id="top" className="relative isolate overflow-hidden pb-16 pt-[calc(var(--nav-h)+1.75rem)] sm:pb-24">
       <HeroBackdrop />
 
-      <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14 lg:px-8">
-        <div>
-          <p className="sys-tag flex items-center gap-2">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-cyan" aria-hidden="true" />
-            {hero.eyebrow}
-          </p>
-
-          <h1 className="mt-5 font-display font-bold leading-[0.95] tracking-tight text-ink">
-            <DecodeText text="ROBOTOPIA" className="block text-[clamp(2.6rem,12.2vw,6.75rem)]" delay={150} />
-            <span className="mt-2 flex items-center gap-3 text-[clamp(1.6rem,7vw,3.5rem)]">
-              <span className="text-cyan text-glow">1.0</span>
-              <span className="h-px flex-1 bg-gradient-to-r from-cyan/60 to-transparent" aria-hidden="true" />
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg text-ink sm:text-xl">
-            <span className="font-medium text-cyan-soft">{site.subLabel}.</span> Where young minds build the future.
-          </p>
-
-          <p className="mt-4 flex items-start gap-2 font-mono text-sm text-ink-muted">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
-            <span>
-              <span className="sr-only">Venue: </span>
-              {site.venue.short}
-            </span>
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <MagneticButton href={hero.primaryCta.href} variant="primary">
-              {hero.primaryCta.label}
-            </MagneticButton>
-            <MagneticButton href={hero.secondaryCta.href} variant="secondary">
-              {hero.secondaryCta.label}
-            </MagneticButton>
-          </div>
+      <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+        {/* Presenters, as on the poster */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
+          <Image src="/logos/tehs-header.webp" alt={site.schoolName} width={640} height={201} priority className="h-10 w-auto sm:h-12" />
+          <span className="text-2xl font-light text-ink-muted" aria-hidden="true">
+            ×
+          </span>
+          <Image src="/logos/the-human-side.webp" alt="The Human Side" width={600} height={361} priority className="h-10 w-auto sm:h-12" />
+          <span className="hidden h-10 w-px bg-ink/20 sm:block" aria-hidden="true" />
+          <span className="spaced w-full text-[11px] text-ink sm:w-auto sm:text-xs">{hero.presenters}</span>
         </div>
 
-        <div className="lg:pl-4">
+        <h1 className="display mt-8 leading-[0.9] sm:mt-10">
+          <DecodeText
+            text={hero.headline}
+            className="inline-block text-[clamp(3rem,15vw,8.25rem)] [filter:drop-shadow(0_10px_22px_rgba(109,40,217,0.22))]"
+            delay={150}
+          />{' '}
+          <span className="text-gradient ml-[0.18em] inline-block pr-2 text-[clamp(3rem,15vw,8.25rem)]">{hero.version}</span>
+        </h1>
+
+        <p className="mx-auto mt-4 flex max-w-2xl items-center justify-center gap-4">
+          <span className="h-0.5 flex-1 bg-gradient-to-r from-transparent to-ink" aria-hidden="true" />
+          <span className="spaced text-[15px] text-ink sm:text-2xl">{hero.expo}</span>
+          <span className="h-0.5 flex-1 bg-gradient-to-l from-transparent to-ink" aria-hidden="true" />
+        </p>
+
+        <p className="mx-auto mt-5 max-w-2xl text-lg font-medium italic text-ink-muted sm:text-xl">{hero.subHeadline}</p>
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <MagneticButton href={hero.primaryCta.href} variant="primary" className="w-full max-w-xs sm:w-auto">
+            {hero.primaryCta.label}
+          </MagneticButton>
+          <MagneticButton href={hero.secondaryCta.href} variant="secondary" className="w-full max-w-xs sm:w-auto">
+            {hero.secondaryCta.label}
+          </MagneticButton>
+        </div>
+
+        <div className="mt-12 grid gap-6 text-left lg:mt-16 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-10">
           {event.revealed ? (
             <RevealPanel
               isoDate={event.isoDate}
@@ -71,16 +74,37 @@ export default function Hero() {
               year={year}
             />
           )}
-        </div>
-      </div>
 
-      <a
-        href="#about"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-faint transition-colors hover:text-cyan sm:flex"
-      >
-        Scroll
-        <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
-      </a>
+          {/* The poster's info column */}
+          <ul className="flex flex-col justify-center gap-5 lg:border-l lg:border-ink/15 lg:pl-10">
+            <li className="flex items-center gap-4">
+              <CalendarDays className="h-8 w-8 shrink-0 text-brand" aria-hidden="true" />
+              <span className="display text-2xl uppercase not-italic sm:text-3xl">{when}</span>
+            </li>
+            <li className="flex items-start gap-4">
+              <Building2 className="mt-1 h-8 w-8 shrink-0 text-brand" aria-hidden="true" />
+              <span className="font-display text-xl font-extrabold uppercase leading-tight text-ink sm:text-2xl">
+                <span className="sr-only">Venue: </span>
+                {site.venue.short}
+              </span>
+            </li>
+            <li className="flex items-start gap-4 border-t border-ink/15 pt-5">
+              <Users className="mt-0.5 h-6 w-6 shrink-0 text-brand" aria-hidden="true" />
+              <span className="text-[15px] font-medium italic leading-snug text-ink-muted">
+                A collaboration of {site.schoolName} × The Human Side (our school&apos;s student-led NGO)
+              </span>
+            </li>
+            <li className="flex items-start gap-4">
+              <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-brand" aria-hidden="true" />
+              <a href={site.venue.mapLinkUrl} target="_blank" rel="noopener noreferrer" className="text-[15px] font-semibold text-brand underline-offset-4 hover:underline">
+                Open in Google Maps
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <p className="spaced mt-14 text-[11px] text-ink-muted sm:text-sm">{site.motto}</p>
+      </div>
     </section>
   );
 }

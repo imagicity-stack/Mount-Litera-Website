@@ -75,7 +75,8 @@ export default function DecodeText({ text, className, delay = 0, onView = false,
 
   const Tag = as as 'span';
   return (
-    <Tag ref={ref as React.Ref<HTMLSpanElement>} className={className} aria-label={text}>
+    <Tag ref={ref as React.Ref<HTMLSpanElement>} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
     </Tag>
   );

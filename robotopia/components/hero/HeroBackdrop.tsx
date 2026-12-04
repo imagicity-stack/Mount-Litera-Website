@@ -7,8 +7,8 @@ import { useMotionTier } from '@/lib/client/device';
 const NeuralField = dynamic(() => import('./NeuralField'), { ssr: false });
 
 /**
- * The static gradient is always painted first (server HTML, zero JS).
- * The canvas loads only after the browser is idle, and never for reduced motion.
+ * Static poster light, grid and HUD rings are painted first with zero JS.
+ * The particle canvas loads only after the browser is idle, never for reduced motion.
  */
 export default function HeroBackdrop() {
   const tier = useMotionTier();
@@ -26,13 +26,27 @@ export default function HeroBackdrop() {
   }, [tier]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Static fallback: always present */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(0,229,255,0.16),transparent_60%),radial-gradient(ellipse_60%_50%_at_10%_90%,rgba(255,107,26,0.10),transparent_60%)]" />
-      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div className="paper-glow absolute inset-0" />
+      <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_30%,black_20%,transparent_75%)]" />
+
+      {/* HUD rings, like the arcs around the robot on the poster */}
+      <svg className="absolute left-1/2 top-[44%] h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-1/2 opacity-70" viewBox="0 0 1100 1100" fill="none">
+        <g className="origin-center animate-spin-slow" style={{ transformBox: 'fill-box' }}>
+          <circle cx="550" cy="550" r="520" stroke="rgba(109,40,217,0.16)" strokeWidth="1.5" strokeDasharray="420 160 80 160" />
+        </g>
+        <g className="origin-center animate-spin-slower" style={{ transformBox: 'fill-box' }}>
+          <circle cx="550" cy="550" r="430" stroke="rgba(124,58,237,0.22)" strokeWidth="3" strokeDasharray="260 520" strokeLinecap="round" />
+          <circle cx="550" cy="550" r="400" stroke="rgba(109,40,217,0.1)" strokeWidth="1" strokeDasharray="4 10" />
+        </g>
+      </svg>
+
       {ready && tier && tier !== 'off' ? <NeuralField tier={tier} /> : null}
-      {/* fade into the page below */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
+
+      {/* Poster corner slashes */}
+      <div className="slash absolute -right-6 top-24 hidden h-16 w-24 opacity-80 sm:block" />
+      <div className="slash absolute -left-10 bottom-10 hidden h-10 w-24 opacity-60 sm:block" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
     </div>
   );
 }

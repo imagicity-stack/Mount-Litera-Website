@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { display, mono, sans } from './fonts';
+import { exo } from './fonts';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { site } from '@/content/site';
@@ -32,26 +32,25 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#05070F',
-  colorScheme: 'dark',
+  themeColor: '#F7F5FC',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body className="bg-void text-ink">
+    <html lang="en-IN" className={exo.variable}>
+      <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-cyan focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-void"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to content
         </a>
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
-        <div className="scanlines" aria-hidden="true" />
       </body>
     </html>
   );

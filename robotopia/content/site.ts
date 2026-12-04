@@ -41,9 +41,10 @@ export const site = {
   name: 'Robotopia 1.0',
   wordmark: 'ROBOTOPIA 1.0',
   subLabel: 'The AI Expo',
-  tagline: 'The AI Expo. Where young minds build the future.',
+  tagline: 'An experiment in artificial intelligence and authentic humanity.',
+  motto: 'Come. Question. Explore. Imagine.',
   description:
-    'Robotopia 1.0 is the first inter-school AI and innovation expo hosted by The Elden Heights School, Hazaribagh. One day of building, presenting and competing.',
+    'Robotopia 1.0, The AI Expo: an experiment in artificial intelligence and authentic humanity. The first inter-school AI and innovation expo by The Elden Heights School and The Human Side, Hazaribagh.',
   url: 'https://robotopia.eldenheights.org',
   schoolName: 'The Elden Heights School',
   schoolShortName: 'TEHS',
@@ -101,9 +102,11 @@ export const nav = {
 // ---------------------------------------------------------------------------
 export const home = {
   hero: {
-    eyebrow: '[ SYS // INTER-SCHOOL AI EXPO ]',
-    headline: 'ROBOTOPIA 1.0',
-    subHeadline: 'The AI Expo. Where young minds build the future.',
+    presenters: 'Present',
+    headline: 'ROBOTOPIA',
+    version: '1.0',
+    expo: 'The AI Expo',
+    subHeadline: 'An experiment in artificial intelligence and authentic humanity.',
     classified: {
       label: 'LAUNCH DATE: CLASSIFIED',
       subLine: 'January 2027. Date reveal coming soon.',
@@ -120,11 +123,19 @@ export const home = {
   },
 
   about: {
-    tag: '[ 01 // ABOUT ]',
-    title: 'One day. Many schools. A future worth building.',
+    tag: '01 // About',
+    title: 'Where young minds build the future.',
     body: [
-      'Robotopia 1.0 is the first inter-school AI and innovation expo hosted by The Elden Heights School.',
+      'Robotopia 1.0 is the first inter-school AI and innovation expo hosted by The Elden Heights School, in collaboration with The Human Side, our school\'s student-led NGO.',
       'Invited schools from Hazaribagh, Ranchi and nearby cities come together for one day of building, presenting and competing.'
+    ],
+    // From the poster
+    highlights: [
+      { icon: 'bot', label: 'AI & Robotics Showcase' },
+      { icon: 'cog', label: 'Technology for Human Problems' },
+      { icon: 'layers', label: 'Student-led Innovations' },
+      { icon: 'users', label: 'The Human Side Zone' },
+      { icon: 'store', label: 'Interactive Exhibits & Stalls' }
     ],
     stats: [
       { value: 20, suffix: '+', label: 'Schools' }, // [PLACEHOLDER: number of schools]
@@ -135,7 +146,7 @@ export const home = {
   },
 
   theme: {
-    tag: '[ 02 // THEME ]',
+    tag: '03 // Theme',
     title: 'Tech with a Human Side',
     intro:
       'This edition is about social causes, in collaboration with The Human Side. Every project answers one question: how can technology keep people safe?',
@@ -160,7 +171,7 @@ export const home = {
   },
 
   challenges: {
-    tag: '[ 03 // CHALLENGES ]',
+    tag: '04 // Challenges',
     title: 'Three missions. Pick your arena.',
     items: [
       {
@@ -204,7 +215,7 @@ export const home = {
   },
 
   programme: {
-    tag: '[ 04 // THE DAY ]',
+    tag: '05 // The Day',
     title: 'Mission timeline',
     // [PLACEHOLDER: all times]
     items: [
@@ -218,8 +229,22 @@ export const home = {
     ]
   },
 
+  letter: {
+    tag: '02 // A Letter',
+    kicker: { lead: 'Blame it on', script: 'Scindia.', line: 'They taught me to think differently. Unfortunately, I took it rather seriously.' },
+    greeting: 'Dear Hazaribagh,',
+    paragraphs: [
+      'Somewhere between the classrooms of The Scindia School, the evenings of reflection, and winning two consecutive Sam Pitroda Awards for Best Innovative Science Model, approved by DRDO, I developed a rather inconvenient habit of questioning conventional education.',
+      'That is why, in collaboration with our school\'s student-led NGO, The Human Side, we invite you to Robotopia 1.0: a platform where artificial intelligence meets empathy, creativity and responsibility.',
+      'Come witness what young minds can build when innovation is guided by character.'
+    ],
+    signOff: 'Yours in curiosity,',
+    signature: 'Dewesh Karan',
+    signatureRole: '' // [PLACEHOLDER: optional title under the signature, e.g. "Director, The Elden Heights School"]
+  },
+
   forSchools: {
-    tag: '[ 05 // FOR SCHOOLS ]',
+    tag: '06 // For Schools',
     title: 'Want your school in the room?',
     body:
       'Robotopia 1.0 is an invite-based inter-school expo. Want your school to be part of it? Reach out to us at robotopia@eldenheights.org.',
@@ -227,7 +252,7 @@ export const home = {
   },
 
   partners: {
-    tag: '[ 06 // PARTNERS ]',
+    tag: '07 // Partners',
     title: 'Mission partners',
     sponsorCard: {
       title: 'Your brand here',
@@ -237,7 +262,7 @@ export const home = {
   },
 
   faq: {
-    tag: '[ 07 // FAQ ]',
+    tag: '08 // FAQ',
     title: 'Frequently asked questions',
     // {date} is replaced with the real date once it is revealed.
     items: [
@@ -275,12 +300,14 @@ export const partners = [
   {
     name: 'Elden Academic Press',
     role: 'Publishing Partner',
+    note: '',
     logo: '/logos/elden-academic-press.webp',
     url: 'https://eldenap.in'
   },
   {
     name: 'The Human Side',
     role: 'Social Cause Partner',
+    note: 'Our school\'s student-led NGO',
     logo: '/logos/the-human-side.webp',
     url: '' // [PLACEHOLDER: The Human Side website, optional]
   }
@@ -291,13 +318,13 @@ export const partners = [
 // ---------------------------------------------------------------------------
 export const sponsors = {
   hero: {
-    tag: '[ SPONSOR // UPLINK ]',
+    tag: 'Sponsor // Robotopia 1.0',
     title: 'Power the Future. Sponsor Robotopia 1.0.',
     subLine:
       'Put your brand in front of schools, students, parents and the Hazaribagh public in one day, {dateLabel}.'
   },
   why: {
-    tag: '[ 01 // WHY SPONSOR ]',
+    tag: '01 // Why Sponsor',
     title: 'One day. Every audience that matters.',
     benefits: [
       { icon: 'school', title: 'Students, teachers and principals', text: 'Reach decision makers from multiple schools in one place.' },
@@ -314,7 +341,7 @@ export const sponsors = {
     ]
   },
   tiers: {
-    tag: '[ 02 // TIERS ]',
+    tag: '02 // Tiers',
     title: 'Choose your orbit',
     features: ['Logo placement', 'Stage mentions', 'Stall space', 'Social media posts', 'Certificate and award branding'],
     items: [
@@ -322,7 +349,7 @@ export const sponsors = {
         id: 'title',
         name: 'Title Sponsor',
         tagline: '"Robotopia 1.0 presented by ___"',
-        price: '₹ [PLACEHOLDER]', // [PLACEHOLDER: amount]
+        price: 'On request', // [PLACEHOLDER: amount, e.g. '₹ 50,000']
         highlight: true,
         // [PLACEHOLDER: confirm benefits]
         values: ['Top billing on everything', 'Every major segment', 'Premium large stall', '6 dedicated posts', 'Name on every certificate']
@@ -331,7 +358,7 @@ export const sponsors = {
         id: 'powered',
         name: 'Powered By Sponsor',
         tagline: '"Powered by ___"',
-        price: '₹ [PLACEHOLDER]', // [PLACEHOLDER: amount]
+        price: 'On request', // [PLACEHOLDER: amount, e.g. '₹ 50,000']
         highlight: false,
         values: ['Prominent on banners and stage', 'Opening and closing', 'Large stall', '4 posts', 'Logo on award certificates']
       },
@@ -339,7 +366,7 @@ export const sponsors = {
         id: 'associate',
         name: 'Associate Sponsor',
         tagline: 'Support the mission',
-        price: '₹ [PLACEHOLDER]', // [PLACEHOLDER: amount]
+        price: 'On request', // [PLACEHOLDER: amount, e.g. '₹ 50,000']
         highlight: false,
         values: ['Logo on banners', 'Closing ceremony', 'Standard stall', '2 posts', 'No']
       },
@@ -347,18 +374,18 @@ export const sponsors = {
         id: 'stall',
         name: 'Stall Partner',
         tagline: 'Food, retail and edtech stalls at the public fest',
-        price: '₹ [PLACEHOLDER]', // [PLACEHOLDER: amount]
+        price: 'On request', // [PLACEHOLDER: amount, e.g. '₹ 50,000']
         highlight: false,
         values: ['Stall signage', 'No', 'One stall', '1 group post', 'No']
       }
     ]
   },
   current: {
-    tag: '[ 03 // CURRENT PARTNERS ]',
+    tag: '03 // Current Partners',
     title: 'Already on board'
   },
   form: {
-    tag: '[ 04 // ENQUIRY ]',
+    tag: '04 // Enquiry',
     title: 'Open a sponsorship channel',
     deck: { label: 'Download Sponsorship Deck', href: '/robotopia-sponsor-deck.pdf' } // [PLACEHOLDER: add the PDF to /public]
   }
@@ -368,7 +395,7 @@ export const sponsors = {
 // 7. CONTACT PAGE
 // ---------------------------------------------------------------------------
 export const contactPage = {
-  tag: '[ COMMS // OPEN ]',
+  tag: 'Contact // Robotopia 1.0',
   title: 'Open a Channel',
   intro: 'Questions about Robotopia 1.0, school participation, sponsorship or media? Send a transmission.',
   howToReach: {

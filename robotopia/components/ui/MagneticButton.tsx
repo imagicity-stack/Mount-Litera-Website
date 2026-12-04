@@ -7,12 +7,20 @@ import { detectMotionTier } from '@/lib/client/device';
 type Props = {
   href: string;
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'light' | 'ghost-light';
   className?: string;
+  external?: boolean;
 };
 
-/** Primary CTA with a gentle magnetic pull on devices that have a real pointer. */
-export default function MagneticButton({ href, children, variant = 'primary', className = '' }: Props) {
+const VARIANTS = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  light: 'btn-light',
+  'ghost-light': 'btn-ghost-light'
+} as const;
+
+/** Slanted poster-style button with a gentle magnetic pull for real mouse pointers. */
+export default function MagneticButton({ href, children, variant = 'primary', className = '', external = false }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   const onMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
@@ -20,28 +28,35 @@ export default function MagneticButton({ href, children, variant = 'primary', cl
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - (r.left + r.width / 2)) * 0.22;
-    const y = (e.clientY - (r.top + r.height / 2)) * 0.3;
-    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    el.style.setProperty('--mx', `${((e.clientX - (r.left + r.width / 2)) * 0.2).toFixed(1)}px`);
+    el.style.setProperty('--my', `${((e.clientY - (r.top + r.height / 2)) * 0.3).toFixed(1)}px`);
   };
 
   const reset = () => {
-    if (ref.current) ref.current.style.transform = '';
+    ref.current?.style.setProperty('--mx', '0px');
+    ref.current?.style.setProperty('--my', '0px');
   };
 
-  const cls = `${variant === 'primary' ? 'btn-primary' : 'btn-secondary'} transition-transform will-change-transform ${className}`;
-  const isHash = href.startsWith('#');
+  const cls = `${VARIANTS[variant]} ${className}`;
+  const inner = <span className="btn-inner">{children}</span>;
 
-  if (isHash) {
+  if (href.startsWith('#') || href.startsWith('mailto:') || external) {
     return (
-      <a ref={ref} href={href} className={cls} onPointerMove={onMove} onPointerLeave={reset}>
-        {children}
+      <a
+        ref={ref}
+        href={href}
+        className={cls}
+        onPointerMove={onMove}
+        onPointerLeave={reset}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {inner}
       </a>
     );
   }
   return (
     <Link ref={ref} href={href} className={cls} onPointerMove={onMove} onPointerLeave={reset}>
-      {children}
+      {inner}
     </Link>
   );
 }

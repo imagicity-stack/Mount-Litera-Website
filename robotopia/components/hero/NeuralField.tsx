@@ -93,8 +93,8 @@ export default function NeuralField({ tier }: { tier: Exclude<MotionTier, 'off'>
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDist * linkDist) {
-            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.32;
-            ctx.strokeStyle = `rgba(0,229,255,${alpha.toFixed(3)})`;
+            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.22;
+            ctx.strokeStyle = `rgba(109,40,217,${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -106,7 +106,7 @@ export default function NeuralField({ tier }: { tier: Exclude<MotionTier, 'off'>
           const dy = a.y - pointer.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < 180 * 180) {
-            ctx.strokeStyle = `rgba(255,107,26,${((1 - Math.sqrt(d2) / 180) * 0.4).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(124,58,237,${((1 - Math.sqrt(d2) / 180) * 0.35).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -116,7 +116,7 @@ export default function NeuralField({ tier }: { tier: Exclude<MotionTier, 'off'>
       }
 
       for (const n of nodes) {
-        ctx.fillStyle = n.hot ? 'rgba(255,107,26,.95)' : 'rgba(125,243,255,.85)';
+        ctx.fillStyle = n.hot ? 'rgba(124,58,237,.9)' : 'rgba(76,29,149,.45)';
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.hot ? n.r + 0.6 : n.r, 0, Math.PI * 2);
         ctx.fill();
