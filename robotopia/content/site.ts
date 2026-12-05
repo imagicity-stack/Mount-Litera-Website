@@ -240,6 +240,9 @@ export const home = {
     ],
     signOff: 'Yours in curiosity,',
     signature: 'Dewesh Karan',
+    // Portrait beside the letter. Replace the file in public/people/ to change it (4:5 portrait works best).
+    photo: { src: '/people/dewesh-karan.jpg', alt: 'Dewesh Karan, author of the letter', width: 640, height: 800 },
+    photoCard: { top: 'Transmission origin', chip: 'Human // Verified', caption: 'The human behind Robotopia' },
     signatureRole: '' // [PLACEHOLDER: optional title under the signature, e.g. "Director, The Elden Heights School"]
   },
 

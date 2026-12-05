@@ -27,13 +27,15 @@ const config: Config = {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
         blink: { '0%,49%': { opacity: '1' }, '50%,100%': { opacity: '0' } },
         pulseDot: { '0%,100%': { opacity: '1' }, '50%': { opacity: '.35' } },
-        spinSlow: { to: { transform: 'rotate(360deg)' } }
+        spinSlow: { to: { transform: 'rotate(360deg)' } },
+        scan: { '0%': { transform: 'translateY(-100%)' }, '100%': { transform: 'translateY(500%)' } }
       },
       animation: {
         blink: 'blink 1s steps(1) infinite',
         'pulse-dot': 'pulseDot 1.6s ease-in-out infinite',
         'spin-slow': 'spinSlow 60s linear infinite',
-        'spin-slower': 'spinSlow 110s linear infinite reverse'
+        'spin-slower': 'spinSlow 110s linear infinite reverse',
+        scan: 'scan 4.5s cubic-bezier(.4,0,.6,1) infinite'
       }
     }
   },
